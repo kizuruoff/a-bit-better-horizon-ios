@@ -324,7 +324,11 @@ pub fn home() -> PathBuf {
     if cfg!(target_os = "linux") && std::env::var_os("HORIZON_IMPORT_SCREEN").is_none() {
         return crate::logging::game_home();
     }
-    std::env::current_dir().unwrap_or_default()
+    let cwd = std::env::current_dir();
+    if cwd.as_deref().map_or(true, |p| p == std::path::Path::new("/")) {
+        crate::boot_log!("import: home() cwd is {cwd:?}");
+    }
+    cwd.unwrap_or_default()
 }
 
 /// Names that are not part of what a person meant to send: the droppings a desktop leaves in a zip,

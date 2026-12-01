@@ -159,6 +159,11 @@ pub fn start<G>(
             std::process::exit(1);
         }
     };
+    #[cfg(target_os = "ios")]
+    {
+        let cwd_now = std::env::current_dir();
+        boot_log!("run: cwd after sandbox: {cwd_now:?}");
+    }
     // `android_main` already moved into the app's files folder.
     #[cfg(target_os = "android")]
     let documents = std::env::current_dir().unwrap_or_default();

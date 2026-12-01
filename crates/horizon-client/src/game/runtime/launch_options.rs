@@ -143,6 +143,17 @@ impl Options {
         if !o.developer_single_player {
             split::launcher::read_now();
         }
+        {
+            let game_dir_now = o.game_dir.clone();
+            let cwd_now = std::env::current_dir();
+            crate::boot_log!("read: game_dir={game_dir_now:?} cwd={cwd_now:?}");
+        }
+        // A phone's working directory is its sandbox (entry::into_app_sandbox);
+        // a game folder handed in must not move it back to `/`.
+        #[cfg(target_os = "ios")]
+        {
+            o.game_dir = None;
+        }
         if let Some(dir) = o.game_dir.take() {
             std::fs::create_dir_all(&dir)
                 .and_then(|()| std::env::set_current_dir(&dir))
