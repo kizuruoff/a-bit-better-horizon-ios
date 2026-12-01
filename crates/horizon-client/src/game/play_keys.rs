@@ -144,6 +144,10 @@ impl Game<'_> {
                     self.creative_ignore_text = true;
                 }
             }
+            // Custom /lobby hotkey on H.
+            KeyCode::KeyH if self.screen == Screen::Playing => {
+                self.send_chat_from_screen("/lobby");
+            }
             // key.advancements.
             KeyCode::KeyL if self.screen == Screen::Playing => {
                 self.open_advancements(false);
