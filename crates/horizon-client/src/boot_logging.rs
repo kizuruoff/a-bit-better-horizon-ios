@@ -6,9 +6,9 @@
 macro_rules! boot_log {
     ($($arg:tt)*) => {
         #[cfg(target_os = "ios")]
-        crate::boot_logging::boot_log_detailed(&format!($($arg)*), file!(), line!());
+        $crate::boot_logging::boot_log_detailed(&format!($($arg)*), file!(), line!());
         #[cfg(not(target_os = "ios"))]
-        crate::boot_logging::boot_log(&format!($($arg)*));
+        $crate::boot_logging::boot_log(&format!($($arg)*));
     };
 }
 
@@ -19,10 +19,10 @@ macro_rules! boot_log_bt {
         #[cfg(target_os = "ios")]
         {
             let bt = std::backtrace::Backtrace::capture();
-            crate::boot_logging::boot_log_with_backtrace(&format!($($arg)*), &bt.to_string());
+            $crate::boot_logging::boot_log_with_backtrace(&format!($($arg)*), &bt.to_string());
         }
         #[cfg(not(target_os = "ios"))]
-        crate::boot_logging::boot_log(&format!($($arg)*));
+        $crate::boot_logging::boot_log(&format!($($arg)*));
     };
 }
 
