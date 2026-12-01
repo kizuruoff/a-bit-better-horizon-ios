@@ -24,7 +24,7 @@ pub const GAME_IDENTITY: [u8; horizon_mod_package::game_identity::MARK.len()] =
 
 /// A launch stage in `Documents/horizon-boot.log` (`entry::boot_log`), so a build that dies
 /// before logging starts still says how far it got.
-pub use horizon_client::boot_log;
+pub use horizon_client::boot_logging::boot_log;
 
 #[cfg(target_os = "ios")]
 fn log_panics() {
