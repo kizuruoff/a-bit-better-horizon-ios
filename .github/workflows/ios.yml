@@ -43,7 +43,7 @@ jobs:
     # MAC_RUNNER remains available for a maintainer-provided runner with Xcode 26 or newer.
     # The Intel pool avoids the ARM hosted-pool capacity queue that has left macos-26 jobs unacquired.
     # Both Rust and Xcode still explicitly target ARM64 iOS below.
-    runs-on: ${{ vars.MAC_RUNNER || 'macos-latest' }}
+    runs-on: ${{ vars.MAC_RUNNER || 'macos-26-intel' }}
     timeout-minutes: 90
     defaults:
       run:
