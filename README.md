@@ -4,7 +4,7 @@ Minecraft: Java Edition 26.3 on iPhone and iPad, powered by [Horizon's Rust engi
 
 This community mobile port combines native Metal rendering with a SwiftUI launcher built for both phone and tablet layouts. The game runs natively on the device without a Java runtime.
 
-**This is an REALLY EXPERIMENTAL repo. This fork is HARD-coded via the Claude and Gemini and has one unique feature that isn't present in the original fork. That's exactly why this fork was created exclusively for the author (kizuruoff), but if you want, you can download the .ipa file via “Actions” in the artifacts.** This README describes the current development tree; downloadable builds may lag behind it. Device, server, resource-pack and shader compatibility are still being tested.
+**This is an REALLY EXPERIMENTAL repo. This fork is HARD-coded via the Claude and Gemini and has one unique feature that isn't present in the original fork. That's exactly why this fork was created exclusively for the author (kizuruoff), but if you want, you can download the .ipa file via “Actions” in the artifacts.**
 
 > Unofficial Minecraft software. Not approved by or associated with Mojang or Microsoft. Minecraft's code and assets belong to their respective owners; Minecraft assets are not included in this repository. Use Horizon with your own licensed copy of Minecraft: Java Edition.
 
