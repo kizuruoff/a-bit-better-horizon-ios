@@ -146,7 +146,7 @@ impl Game<'_> {
             }
             // Custom /lobby hotkey on H.
             KeyCode::KeyH if self.screen == Screen::Playing => {
-                self.send_chat_from_screen("/lobby");
+                self.send_command("lobby");
             }
             // key.advancements.
             KeyCode::KeyL if self.screen == Screen::Playing => {
