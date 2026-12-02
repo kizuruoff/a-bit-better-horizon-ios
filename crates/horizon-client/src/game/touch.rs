@@ -1270,6 +1270,16 @@ impl Game<'_> {
         let cursor_mode = self.settings.touch.pointer == touch::PointerMode::Cursor;
         match phase {
             TouchPhase::Started => {
+                // UIKit reuses a touch's id for the next tap: a finger that already lifted must not
+                // swallow it while its delayed release is still pending.
+                if self
+                    .touch
+                    .menu
+                    .as_ref()
+                    .is_some_and(|f| f.lifted && f.second.is_none())
+                {
+                    self.touch_release_menu(event_loop);
+                }
                 let mut stale = None;
                 if let Some(finger) = self.touch.menu.as_mut() {
                     if finger.id == id {
@@ -1353,7 +1363,8 @@ impl Game<'_> {
                         self.touch.cursor = Some(pointer);
                     }
                 }
-                let tap = cursor_mode && !(on_close || on_keyboard);
+                // Direct touch clicks on lift too: only where the pointer is differs between the modes.
+                let tap = !(on_close || on_keyboard);
                 // A touch soon after a tap lifted is its second tap: held down, it keeps the button down.
                 let last_tap = self.touch.last_tap.take();
                 let hold = tap && last_tap.is_some_and(|since| since.elapsed() <= DOUBLE_TAP);
