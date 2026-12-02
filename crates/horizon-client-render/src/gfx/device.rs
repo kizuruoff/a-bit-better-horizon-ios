@@ -101,6 +101,7 @@ pub(crate) fn backend_order(
             vec![Backends::DX12, Backends::VULKAN, Backends::GL]
         }
         GraphicsApi::Auto if windows => vec![Backends::VULKAN, Backends::DX12, Backends::GL],
+        GraphicsApi::Auto if cfg!(target_os = "ios") => vec![Backends::METAL],
         GraphicsApi::Auto => vec![Backends::VULKAN, Backends::GL],
         GraphicsApi::Dx12 if windows => vec![Backends::DX12],
         GraphicsApi::Vulkan | GraphicsApi::Dx12 => vec![Backends::VULKAN],
